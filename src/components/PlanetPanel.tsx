@@ -1,31 +1,24 @@
 import { usePlanet } from '@/contexts/PlanetContext';
 import { useCamera } from '@/contexts/CameraContext';
 import { useNavigate } from 'react-router-dom';
-import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import CloudCurtain from './CloudCurtain';
+import PlanetFlight from './PlanetFlight';
 import './PlanetPanel.css';
 
 export default function PlanetPanel() {
   const { selectedPlanet, setSelectedPlanet, isNavigating, setIsNavigating } = usePlanet();
-  const { landOnFocused, resetView } = useCamera();
+  const { resetView } = useCamera();
   const navigate = useNavigate();
-  const [landingPhase, setLandingPhase] = useState<'idle' | 'approach' | 'cloud'>('idle');
-  const navigationTimer = useRef<number | undefined>(undefined);
-
-  useEffect(() => () => window.clearTimeout(navigationTimer.current), []);
 
   if (!selectedPlanet) return null;
 
-  const handleEnter = async () => {
+  const handleEnter = () => {
     if (isNavigating) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      navigate(selectedPlanet.route);
+      return;
+    }
     setIsNavigating(true);
-    setLandingPhase('approach');
-    await landOnFocused();
-    setLandingPhase('cloud');
-    navigationTimer.current = window.setTimeout(() => {
-      navigate(selectedPlanet.route, { state: { fromAtmosphere: true } });
-    }, 180);
   };
 
   const handleExit = () => {
@@ -36,7 +29,7 @@ export default function PlanetPanel() {
 
   return (
     <>
-      {landingPhase !== 'idle' && <CloudCurtain className={`landing-overlay landing-overlay--${landingPhase}`} />}
+      <PlanetFlight key={selectedPlanet.id} planet={selectedPlanet} flying={isNavigating} />
       <aside className={`planet-panel ${isNavigating ? 'planet-panel--landing' : ''}`} style={{ '--selected-color': selectedPlanet.color } as CSSProperties} aria-labelledby="planet-module-title">
         <div className="planet-panel-heading"><p className="planet-kicker"><i />目的地已锁定</p><button className="planet-panel-close" onClick={handleExit} disabled={isNavigating} aria-label="关闭星球详情，返回太阳系总览">×</button></div>
         <p className="planet-name">{selectedPlanet.nameCN}<span>/ {selectedPlanet.name}</span></p>

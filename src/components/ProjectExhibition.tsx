@@ -1,4 +1,4 @@
-import type { CSSProperties, PointerEvent, ReactElement } from 'react';
+import { memo, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ComponentType } from 'react';
 import { projects, type Project } from '@/content/projects';
 import './ProjectExhibition.css';
 
@@ -69,18 +69,32 @@ const particleDots = Array.from({ length: 1680 }, (_, index) => {
   };
 });
 
-function ParticleCover() {
-  return <svg viewBox="0 0 520 720" aria-hidden="true">
+const ParticleCover = memo(function ParticleCover() {
+  const cover = useRef<SVGSVGElement>(null);
+  const [nearby, setNearby] = useState(false);
+
+  // Keep the 1,680 decorative circles out of the first paint during landing.
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNearby(true);
+      observer.disconnect();
+    }, { rootMargin: '600px' });
+    observer.observe(cover.current!);
+    return () => observer.disconnect();
+  }, []);
+
+  return <svg ref={cover} viewBox="0 0 520 720" aria-hidden="true">
     <defs><radialGradient id="card-particle-light"><stop stopColor="#97603f" /><stop offset="1" stopColor="#4b2b1e" /></radialGradient></defs>
     <path fill="url(#card-particle-light)" d="M0 0h520v720H0z" />
     <text x="28" y="38" fill="#986649" fontSize="8" letterSpacing="2">STILL IMAGES,</text>
     <text x="28" y="53" fill="#986649" fontSize="8" letterSpacing="2">LIVING PARTICLES.</text>
     <ellipse cx="260" cy="225" rx="175" ry="120" transform="rotate(-25 260 225)" fill="none" stroke="#b0826150" strokeWidth=".7" />
-    <g fill="#e5bd83">{particleDots.map((point, index) => <circle key={index} cx={point.x} cy={point.y} r={point.radius} opacity={point.opacity} />)}</g>
+    <g fill="#e5bd83">{nearby && particleDots.map((point, index) => <circle key={index} cx={point.x} cy={point.y} r={point.radius} opacity={point.opacity} />)}</g>
     <text x="28" y="393" fill="#986649" fontSize="7" letterSpacing="1.6">IMAGE → PARTICLES</text>
     <path d="M470 374v16m-8-8h16" stroke="#986649" strokeWidth=".8" />
   </svg>;
-}
+});
 
 function SheetCover() {
   return <span className="sheet-cover" aria-hidden="true">
@@ -96,7 +110,7 @@ const projectCovers = {
   'node-memory': TerminalCover,
   img2particles: ParticleCover,
   'pushsheet-studio': SheetCover,
-} satisfies Record<Project['id'], () => ReactElement>;
+} satisfies Record<Project['id'], ComponentType>;
 
 function resetTilt(event: PointerEvent<HTMLButtonElement>) {
   event.currentTarget.style.setProperty('--pointer-rx', '0deg');

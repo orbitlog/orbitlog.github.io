@@ -6,7 +6,7 @@ import type * as THREE from 'three';
 
 interface CameraControls {
   focusOn: (target: THREE.Object3D, distance?: number) => Promise<void>;
-  landOnFocused: () => Promise<void>;
+  landOnFocused: (radius: number, duration: number) => Promise<void>;
   resetView: () => Promise<void>;
   riseFromSurface: (target: THREE.Object3D, distance?: number) => Promise<void>;
 }
@@ -32,7 +32,7 @@ export function CameraProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<CameraContextValue>(() => ({
     focusOn: (target, distance) => controlsRef.current.focusOn(target, distance),
-    landOnFocused: () => controlsRef.current.landOnFocused(),
+    landOnFocused: (radius, duration) => controlsRef.current.landOnFocused(radius, duration),
     resetView: () => controlsRef.current.resetView(),
     riseFromSurface: (target, distance) => controlsRef.current.riseFromSurface(target, distance),
     registerControls: (controls) => {

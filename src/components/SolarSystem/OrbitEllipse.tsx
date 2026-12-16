@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { useMemo } from 'react';
 import { Line } from '@react-three/drei';
+import { usePlanet } from '@/contexts/PlanetContext';
 
 interface Props {
   a: number; // 长半轴
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export default function OrbitEllipse({ a, b, segments = 128, color = 'white' }: Props) {
+  const { isNavigating } = usePlanet();
   const points = useMemo(() => {
     const pts = [];
     for (let i = 0; i <= segments; i++) {
@@ -21,5 +23,5 @@ export default function OrbitEllipse({ a, b, segments = 128, color = 'white' }: 
     return pts;
   }, [a, b, segments]);
 
-  return <Line points={points} color={color} lineWidth={0.6} transparent opacity={0.18} />;
+  return <Line visible={!isNavigating} points={points} color={color} lineWidth={0.6} transparent opacity={0.18} />;
 }

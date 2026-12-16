@@ -1,8 +1,7 @@
 import { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import OrbitEllipse from '../OrbitEllipse';
 import * as THREE from 'three';
-import { usePlanetInteraction } from '../usePlanetInteraction';
+import { usePlanetInteraction, usePlanetMotion } from '../usePlanetInteraction';
 import { PLANET_TEXTURES, usePlanetTexture } from '../textures';
 
 interface PlanetProps {
@@ -16,7 +15,7 @@ export default function Jupiter({ returnTargetId, onReturnComplete }: PlanetProp
   const handleClick = usePlanetInteraction('jupiter', jupiterRef, 5, returnTargetId, onReturnComplete);
   const jupiterTexture = usePlanetTexture(PLANET_TEXTURES.jupiter);
 
-  useFrame((_, delta) => {
+  usePlanetMotion((delta) => {
     angle.current += delta * 0.08;
     const a = 22;
     const b = 21.8;

@@ -6,6 +6,14 @@ import { useCamera } from '@/contexts/CameraContext';
 import { usePlanet } from '@/contexts/PlanetContext';
 import { PLANET_DATA } from '@/types/planet';
 
+// Lock the landing site in place while the camera crosses the last few kilometres.
+export function usePlanetMotion(advance: (delta: number) => void) {
+  const { isNavigating } = usePlanet();
+  useFrame((_, delta) => {
+    if (!isNavigating) advance(delta);
+  });
+}
+
 export function usePlanetInteraction(
   planetId: string,
   objectRef: RefObject<THREE.Object3D | null>,

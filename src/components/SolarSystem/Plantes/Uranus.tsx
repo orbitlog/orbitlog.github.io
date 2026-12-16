@@ -1,8 +1,7 @@
 import { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import OrbitEllipse from '../OrbitEllipse';
 import * as THREE from 'three';
-import { usePlanetInteraction } from '../usePlanetInteraction';
+import { usePlanetInteraction, usePlanetMotion } from '../usePlanetInteraction';
 import { PLANET_TEXTURES, usePlanetTexture } from '../textures';
 
 interface PlanetProps {
@@ -16,7 +15,7 @@ export default function Uranus({ returnTargetId, onReturnComplete }: PlanetProps
   const handleClick = usePlanetInteraction('uranus', uranusRef, 8, returnTargetId, onReturnComplete);
   const uranusTexture = usePlanetTexture(PLANET_TEXTURES.uranus);
 
-  useFrame((_, delta) => {
+  usePlanetMotion((delta) => {
     angle.current += delta * 0.0036;
     const a = 56;
     const b = 55.8;

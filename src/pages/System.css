@@ -112,3 +112,21 @@
   .system-page.has-selection .system-scene { inset: 70px 0 260px; }
 }
 @media (prefers-reduced-motion: reduce) { .system-page *, .system-page *::before, .system-page *::after { transition: none !important; } }
+
+.system-page.is-landing .system-shade { opacity: 0; transition: opacity .4s; }
+@media (max-width: 760px) {
+  .system-page.is-landing .system-scene {
+    inset: 0;
+    mask-image: none;
+  }
+  .system-page.is-landing .system-scene canvas {
+    mask-image: linear-gradient(transparent, #000 18%, #000 78%, transparent);
+    mask-position: center;
+    mask-size: 100% 180%;
+    animation: expand-scene .39s ease-in-out;
+  }
+  @keyframes expand-scene {
+    from { transform: translateY(-95px); mask-size: 100% 100%; }
+    65% { mask-size: 100% 100%; }
+  }
+}

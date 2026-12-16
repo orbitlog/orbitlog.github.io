@@ -1,7 +1,6 @@
 import { useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { usePlanetInteraction } from './usePlanetInteraction';
+import { usePlanetInteraction, usePlanetMotion } from './usePlanetInteraction';
 import { PLANET_TEXTURES, usePlanetTexture } from './textures';
 
 interface SunProps {
@@ -39,7 +38,7 @@ export default function Sun({ returnTargetId, onReturnComplete }: SunProps) {
     return texture;
   }, []);
 
-  useFrame((_, delta) => {
+  usePlanetMotion((delta) => {
     if (sunRef.current) {
       sunRef.current.rotation.y += delta * 0.08;
     }

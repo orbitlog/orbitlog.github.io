@@ -1,8 +1,7 @@
 import { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import OrbitEllipse from '../OrbitEllipse';
 import * as THREE from 'three';
-import { usePlanetInteraction } from '../usePlanetInteraction';
+import { usePlanetInteraction, usePlanetMotion } from '../usePlanetInteraction';
 import { PLANET_TEXTURES, usePlanetTexture } from '../textures';
 
 interface PlanetProps {
@@ -18,7 +17,7 @@ export default function Earth({ returnTargetId, onReturnComplete }: PlanetProps)
   const earthTexture = usePlanetTexture(PLANET_TEXTURES.earth);
   const cloudTexture = usePlanetTexture(PLANET_TEXTURES.earthClouds);
 
-  useFrame((_, delta) => {
+  usePlanetMotion((delta) => {
     angle.current += delta * 0.3;
     const a = 14;
     const b = 13.9;

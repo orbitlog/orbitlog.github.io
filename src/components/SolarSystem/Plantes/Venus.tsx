@@ -1,8 +1,7 @@
 import { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import OrbitEllipse from '../OrbitEllipse';
 import * as THREE from 'three';
-import { usePlanetInteraction } from '../usePlanetInteraction';
+import { usePlanetInteraction, usePlanetMotion } from '../usePlanetInteraction';
 import { PLANET_TEXTURES, usePlanetTexture } from '../textures';
 
 interface PlanetProps {
@@ -16,7 +15,7 @@ export default function Venus({ returnTargetId, onReturnComplete }: PlanetProps)
   const handleClick = usePlanetInteraction('venus', venusRef, 3, returnTargetId, onReturnComplete);
   const venusTexture = usePlanetTexture(PLANET_TEXTURES.venus);
 
-  useFrame((_, delta) => {
+  usePlanetMotion((delta) => {
     angle.current += delta * 0.32;
     const a = 11;
     const b = 10.9;

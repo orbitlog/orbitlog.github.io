@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import CloudCurtain from '@/components/CloudCurtain';
 import ProjectExhibition from '@/components/ProjectExhibition';
 import { projects } from '@/content/projects';
+import { marsLandscape } from './planetRoutes';
 import './Page.css';
 import './Projects.css';
 
@@ -100,7 +101,7 @@ export default function Projects() {
       </nav>
 
       <section className="mars-scene mars-landing" id="mars-landing" data-mars-chapter aria-labelledby="mars-title">
-        <img className="mars-landscape mars-landing-image" src="/media/projects/mars/landing.jpg" width="1672" height="941" alt="绵延的火星红色沙丘、岩石与远处的峡谷" fetchPriority="high" />
+        <img className="mars-landscape mars-landing-image" src={marsLandscape} width="1672" height="941" alt="绵延的火星红色沙丘、岩石与远处的峡谷" fetchPriority="high" />
         <div className="mars-landing-shade" aria-hidden="true" />
         <header className="mars-hero-title mars-section-inner">
           <p className="mars-eyebrow">04 <span>/</span> THE RED PLANET</p>
@@ -122,7 +123,7 @@ export default function Projects() {
       </section>
 
       <section className="mars-scene mars-artifacts" id="mars-artifacts" data-mars-chapter aria-labelledby="artifacts-title">
-        <img className="mars-landscape mars-artifacts-image" src="/media/projects/mars/landing.jpg" width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+        <img className="mars-landscape mars-artifacts-image" src={marsLandscape} width="1672" height="941" loading="lazy" decoding="async" alt="" aria-hidden="true" />
         <div className="mars-artifacts-shade" aria-hidden="true" />
         <div className="mars-section-inner mars-artifacts-inner">
           <header className="mars-artifacts-header mars-reveal"><div><p className="mars-eyebrow">03 <span>/</span> CREATION</p><h2 id="artifacts-title">作品档案</h2><p className="mars-section-english">SELECTED PROJECTS / 01—{String(projects.length).padStart(2, '0')}</p></div><button className="mars-motion" onClick={() => setPaused(!paused)} aria-pressed={paused} aria-label={paused ? '播放场景动态' : '暂停场景动态'}><span aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span>{paused ? '播放动态' : '暂停动态'}</button></header>

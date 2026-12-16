@@ -1,8 +1,7 @@
 import { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import OrbitEllipse from '../OrbitEllipse';
 import * as THREE from 'three';
-import { usePlanetInteraction } from '../usePlanetInteraction';
+import { usePlanetInteraction, usePlanetMotion } from '../usePlanetInteraction';
 import { PLANET_TEXTURES, usePlanetTexture } from '../textures';
 
 interface PlanetProps {
@@ -16,7 +15,7 @@ export default function Mars({ returnTargetId, onReturnComplete }: PlanetProps) 
   const handleClick = usePlanetInteraction('mars', marsRef, 3, returnTargetId, onReturnComplete);
   const marsTexture = usePlanetTexture(PLANET_TEXTURES.mars);
 
-  useFrame((_, delta) => {
+  usePlanetMotion((delta) => {
     angle.current += delta * 0.16;
     const a = 17;
     const b = 16.8;

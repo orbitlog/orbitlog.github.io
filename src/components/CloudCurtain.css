@@ -49,15 +49,76 @@
   background-size: 120% 90%;
 }
 
-.landing-overlay--cloud .cloud-curtain__veil {
+/* The last frame of the dive and first frame of the destination share the same cloud banks. */
+.planet-clouds {
+  --cloud-duration: 1.1s;
+}
+
+.planet-clouds .cloud-curtain__veil {
   animation: none;
+  background: #c1cfdd;
   opacity: 1;
 }
 
-.landing-overlay--cloud .cloud-curtain__mist {
+/* Two overlapping banks avoid rasterizing three oversized, masked full screens. */
+.planet-clouds .cloud-curtain__mist {
+  inset: -4% auto -4% 0;
+  width: 72%;
+  background:
+    url('/textures/planets/earth_clouds.webp') var(--cloud-region) / max(260%, 320svh) auto no-repeat,
+    linear-gradient(140deg, #eef1f6, #758aa1 65%, #dee6f2);
+  background-blend-mode: screen;
+  mask-image: radial-gradient(ellipse 100% 88% at var(--cloud-edge) center, black 56%, transparent 100%);
   animation: none;
+  will-change: auto;
   opacity: 1;
-  transform: translate(0, 0) rotate(var(--cloud-rotation)) scale(var(--cloud-scale));
+  transform-origin: var(--cloud-edge) center;
+}
+
+.planet-clouds .cloud-curtain__mist--far { display: none; }
+
+.planet-clouds .cloud-curtain__mist--middle {
+  --cloud-edge: 0%;
+  --cloud-region: 15% 50%;
+  --cloud-x: -110%;
+  --cloud-y: -4%;
+}
+
+.planet-clouds .cloud-curtain__mist--near {
+  left: auto;
+  right: 0;
+  --cloud-edge: 100%;
+  --cloud-region: 94% 70%;
+  --cloud-x: 110%;
+  --cloud-y: 4%;
+}
+
+.planet-clouds--entering {
+  animation: cloud-arrive calc(var(--flight-duration) * .24) ease-in-out
+    calc(var(--flight-duration) * .76) both;
+}
+
+@keyframes cloud-arrive {
+  from { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.planet-clouds--opening {
+  animation: cloud-clear var(--cloud-duration) forwards;
+}
+
+.planet-clouds--opening .cloud-curtain__veil {
+  animation: cloud-veil-out .64s ease-out forwards;
+}
+
+.planet-clouds--opening .cloud-curtain__mist {
+  animation: cloud-part var(--cloud-duration) cubic-bezier(.26, .1, .25, 1) forwards;
+}
+
+@keyframes cloud-part {
+  0% { transform: none; }
+  32% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--cloud-x), var(--cloud-y)) scale(1.15); }
 }
 
 .route-cloud--closing {
@@ -108,6 +169,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cloud-curtain__mist { display: none; }
+  .cloud-curtain__mist, .planet-clouds { display: none; }
   .cloud-curtain__veil { animation-timing-function: linear; }
 }

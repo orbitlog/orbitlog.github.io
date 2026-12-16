@@ -1,8 +1,7 @@
 import { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import OrbitEllipse from '../OrbitEllipse';
 import * as THREE from 'three';
-import { usePlanetInteraction } from '../usePlanetInteraction';
+import { usePlanetInteraction, usePlanetMotion } from '../usePlanetInteraction';
 import { PLANET_TEXTURES, usePlanetTexture } from '../textures';
 
 interface PlanetProps {
@@ -16,7 +15,7 @@ export default function Neptune({ returnTargetId, onReturnComplete }: PlanetProp
   const handleClick = usePlanetInteraction('neptune', neptuneRef, 8, returnTargetId, onReturnComplete);
   const neptuneTexture = usePlanetTexture(PLANET_TEXTURES.neptune);
 
-  useFrame((_, delta) => {
+  usePlanetMotion((delta) => {
     angle.current += delta * 0.0018;
     const a = 70;
     const b = 69.8;

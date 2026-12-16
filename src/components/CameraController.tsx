@@ -8,9 +8,10 @@ import gsap from 'gsap';
 import { useCamera } from '@/contexts/CameraContext';
 
 export default function CameraController({ children }: { children: React.ReactNode }) {
-  const { camera, gl } = useThree();
+  const { camera, gl, setFrameloop } = useThree();
   const { registerControls } = useCamera();
 
+  const daylight = useRef<THREE.AmbientLight>(null);
   const spherical = useRef(new THREE.Spherical(40, Math.PI / 3, Math.PI / 4));
   const target = useRef(new THREE.Vector3(0, 0, 0));
   const solarSystemTarget = useRef(new THREE.Vector3(0, 0, 0));
@@ -58,18 +59,6 @@ export default function CameraController({ children }: { children: React.ReactNo
     const targetPos = getWorldTarget(targetObj);
     return {
       cameraPos: targetPos.clone().add(getRadialDirection(targetPos).multiplyScalar(distance)),
-      targetPos,
-    };
-  };
-
-  const getFocusedCameraPosition = (targetObj: THREE.Object3D, distance: number) => {
-    const targetPos = getWorldTarget(targetObj);
-    const direction = focusOffset.current.lengthSq() > 0.0001
-      ? focusOffset.current.clone().normalize()
-      : getRadialDirection(targetPos);
-
-    return {
-      cameraPos: targetPos.clone().add(direction.multiplyScalar(distance)),
       targetPos,
     };
   };
@@ -278,36 +267,58 @@ export default function CameraController({ children }: { children: React.ReactNo
     });
   };
 
-  const landOnFocused = () => {
-    if (!focusTarget.current) return Promise.resolve();
+  const landOnFocused = (radius: number, duration: number) => {
+    const planet = focusTarget.current;
+    if (!planet) return Promise.resolve();
 
     stopActiveTween();
-    const targetObj = focusTarget.current;
-    const startCamera = camera.position.clone();
-    const closeDistance = Math.max(0.72, focusDistance.current * 0.18);
-    const progress = { value: 0 };
-
     isFollowing.current = false;
     isAnimating.current = true;
+    // The mobile scene expands from a short panel to the full viewport.
+    // Preserve the globe's apparent size until the camera starts its dive.
+    const startZoom = Math.min(1, gl.domElement.height / gl.getPixelRatio() / window.innerHeight);
+    camera.zoom = startZoom;
+    camera.near = 0.01;
+    camera.updateProjectionMatrix();
+
+    // Capture the actual view, including a manual orbit or an interrupted focus tween.
+    const direction = camera.position.clone().sub(getWorldTarget(planet));
+    const endHeight = radius * 0.12;
+    const startHeight = Math.max(direction.length() - radius, endHeight);
+    let covered = false;
+    const approachHeight = Math.min(startHeight, radius * 0.55);
+    direction.normalize();
+    const progress = { value: 0 };
 
     return new Promise<void>((resolve) => {
       activeTween.current = gsap.to(progress, {
         value: 1,
-        duration: 1.55,
-        ease: 'power2.inOut',
+        duration,
+        ease: 'none',
         onUpdate: () => {
-          const { cameraPos, targetPos } = getFocusedCameraPosition(targetObj, closeDistance);
-          camera.position.lerpVectors(startCamera, cameraPos, progress.value);
-          target.current.copy(targetPos);
-          camera.lookAt(targetPos);
+          const t = progress.value;
+          // Once the surface is opaque the WebGL scene is fully occluded.
+          if (covered) return;
+          if (t >= 0.67) {
+            covered = true;
+            setFrameloop('demand');
+            return;
+          }
+          if (camera.zoom < 1) {
+            camera.zoom = THREE.MathUtils.lerp(startZoom, 1, THREE.MathUtils.smoothstep(t, 0, 0.2));
+            camera.updateProjectionMatrix();
+          }
+          // Complete the orbital approach halfway through, then dive at the same
+          // relative altitude on every planet, even if focus was interrupted.
+          const approach = THREE.MathUtils.smoothstep(t, 0, 0.56);
+          const height = THREE.MathUtils.lerp(approachHeight, endHeight, t)
+            * Math.pow(startHeight / approachHeight, 1 - approach);
+          planet.getWorldPosition(target.current);
+          camera.position.copy(target.current).addScaledVector(direction, radius + height);
+          camera.lookAt(target.current);
+          if (daylight.current) daylight.current.intensity = 2.1 * THREE.MathUtils.smoothstep(t, 0.08, 0.48);
         },
         onComplete: () => {
-          const { cameraPos, targetPos } = getFocusedCameraPosition(targetObj, closeDistance);
-          camera.position.copy(cameraPos);
-          target.current.copy(targetPos);
-          camera.lookAt(targetPos);
-          syncFocusOffset();
-          isAnimating.current = false;
           activeTween.current = null;
           resolve();
         },
@@ -408,9 +419,15 @@ export default function CameraController({ children }: { children: React.ReactNo
 
   useLayoutEffect(() => {
     registerControls({ focusOn, landOnFocused, resetView, riseFromSurface });
+    return () => stopActiveTween();
     // Camera control functions close over the current Three camera instance.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [registerControls]);
 
-  return <>{children}</>;
+  return (
+    <>
+      <ambientLight ref={daylight} intensity={0} />
+      {children}
+    </>
+  );
 }

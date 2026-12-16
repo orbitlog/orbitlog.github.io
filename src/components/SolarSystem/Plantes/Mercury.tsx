@@ -1,8 +1,7 @@
 import { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import OrbitEllipse from '../OrbitEllipse';
 import * as THREE from 'three';
-import { usePlanetInteraction } from '../usePlanetInteraction';
+import { usePlanetInteraction, usePlanetMotion } from '../usePlanetInteraction';
 import { PLANET_TEXTURES, usePlanetTexture } from '../textures';
 
 interface PlanetProps {
@@ -16,7 +15,7 @@ export default function Mercury({ returnTargetId, onReturnComplete }: PlanetProp
   const handleClick = usePlanetInteraction('mercury', mercuryRef, 3, returnTargetId, onReturnComplete);
   const mercuryTexture = usePlanetTexture(PLANET_TEXTURES.mercury);
 
-  useFrame((_, delta) => {
+  usePlanetMotion((delta) => {
     angle.current += delta * 0.4;
     const a = 8;
     const b = 7.8;

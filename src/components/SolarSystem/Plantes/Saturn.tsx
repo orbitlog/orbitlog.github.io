@@ -1,8 +1,7 @@
 import { useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import OrbitEllipse from '../OrbitEllipse';
 import * as THREE from 'three';
-import { usePlanetInteraction } from '../usePlanetInteraction';
+import { usePlanetInteraction, usePlanetMotion } from '../usePlanetInteraction';
 import { PLANET_TEXTURES, usePlanetTexture } from '../textures';
 
 interface PlanetProps {
@@ -17,7 +16,7 @@ export default function Saturn({ returnTargetId, onReturnComplete }: PlanetProps
   const saturnTexture = usePlanetTexture(PLANET_TEXTURES.saturn);
   const ringTexture = usePlanetTexture(PLANET_TEXTURES.saturnRing);
 
-  useFrame((_, delta) => {
+  usePlanetMotion((delta) => {
     angle.current += delta * 0.034;
     const a = 28;
     const b = 27.8;
