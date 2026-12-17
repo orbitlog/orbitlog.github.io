@@ -43,8 +43,8 @@ export const projects: Project[] = [
     description: '把静止的图片变成流动的粒子。鼠标靠近时散开，离开后回归，在一点点物理交互中赋予图像新的生命。',
     tags: ['TypeScript', 'Canvas', '粒子交互'],
     repository: 'https://github.com/orbitlog/img2particles',
-    href: 'https://github.com/orbitlog/img2particles#readme',
-    action: '探索组件',
+    href: '/img2particles/',
+    action: '在线体验',
   },
   {
     id: 'pushsheet-studio',

@@ -119,17 +119,18 @@ npm run lint
 - 荒漠与遗迹背景：`public/media/projects/mars/`（ImageGen 生成；素材说明与原始提示词见该目录的 `README.md`）
 - Relaverse 的在线入口：`/relaverse/`
 - PushSheet Studio 的在线入口：`/pushsheet-studio/`
-- Node Memory 是命令行工具，img2particles 是组件库，分别链接到对应 GitHub 使用文档；封面是项目主题的艺术化呈现。
+- img2particles 在线体验入口：`/img2particles/`，支持上传图片和实时调参。
+- Node Memory 链接到 GitHub 使用文档。
 
 ### 同域名部署应用
 
-博客的 GitHub Actions 会拉取 `orbitlog/relaverse` 和 `orbitlog/pushsheet-studio` 的 `main` 分支，分别以 `/relaverse/` 和 `/pushsheet-studio/` 为 Vite base 构建。`pages:prepare` 把两份构建产物复制到 `dist/` 下的对应目录，随后与博客一起发布到 `gh-pages`。
+博客的 GitHub Actions 会拉取 `orbitlog/relaverse`、`orbitlog/pushsheet-studio` 和 `orbitlog/img2particles` 的 `main` 分支，分别以 `/relaverse/`、`/pushsheet-studio/` 和 `/img2particles/` 为 Vite base 构建。`pages:prepare` 把三份构建产物复制到 `dist/` 下的对应目录，随后与博客一起发布到 `gh-pages`。
 
 `pages:prepare` 也会为现有博客路由生成静态入口，支持直接打开和刷新 `/module/mars/` 等页面。博客仓库的 Pages 发布源沿用 `gh-pages` 分支的根目录。
 
 应用更新后，在博客仓库 Actions 中手动运行 **Deploy to GitHub Pages** 即可同步。推送博客的 `main` 分支也会触发部署。
 
-本地验证完整站点（需要安装三个项目的依赖）：
+本地验证完整站点（需要安装四个项目的依赖）：
 
 ```bash
 # 在 Relaverse 仓库中
@@ -138,10 +139,13 @@ npm run build -- --base=/relaverse/
 # 在 PushSheet Studio 仓库中
 npm run build -- --base=/pushsheet-studio/
 
-# 在 OrbitLog 仓库中，依次传入两个应用的构建产物目录
+# 在 img2particles 仓库中
+npm run build:playground -- --base=/img2particles/
+
+# 在 OrbitLog 仓库中，依次传入三个应用的构建产物目录
 npm run build
-npm run pages:prepare -- /absolute/path/to/relaverse/dist /absolute/path/to/pushsheet-studio/dist
+npm run pages:prepare -- /absolute/path/to/relaverse/dist /absolute/path/to/pushsheet-studio/dist /absolute/path/to/img2particles/playground-dist
 npm run preview
 ```
 
-`npm run dev` 用于开发博客与画廊。在完整站点的 preview 中可检查 `/relaverse/` 和 `/pushsheet-studio/`。
+`npm run dev` 用于开发博客与画廊。在完整站点的 preview 中可检查 `/relaverse/`、`/pushsheet-studio/` 和 `/img2particles/`。

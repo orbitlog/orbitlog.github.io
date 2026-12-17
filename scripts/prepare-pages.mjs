@@ -7,6 +7,7 @@ const output = resolve(root, 'dist');
 const apps = [
   { slug: 'relaverse', build: process.argv[2] },
   { slug: 'pushsheet-studio', build: process.argv[3], requiredFile: 'templates/push-default.xlsx' },
+  { slug: 'img2particles', build: process.argv[4] ?? '.projects/img2particles/playground-dist' },
 ];
 
 // Validate all inputs before modifying the deployment directory.

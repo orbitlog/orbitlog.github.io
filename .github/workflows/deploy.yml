@@ -68,6 +68,20 @@ jobs:
         working-directory: .projects/pushsheet-studio
         run: npm run build -- --base=/pushsheet-studio/
 
+      - name: Checkout img2particles
+        uses: actions/checkout@v3
+        with:
+          repository: orbitlog/img2particles
+          ref: main
+          path: .projects/img2particles
+          persist-credentials: false
+
+      - name: Build img2particles playground
+        working-directory: .projects/img2particles
+        run: |
+          npm ci
+          npm run build:playground -- --base=/img2particles/
+
       - name: Assemble GitHub Pages site
         run: npm run pages:prepare
 
