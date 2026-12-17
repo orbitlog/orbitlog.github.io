@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>img2particles · 粒子实验室</title>
+    <script type="module" crossorigin src="/img2particles/assets/index-vpMCl71y.js"></script>
+    <link rel="stylesheet" crossorigin href="/img2particles/assets/index-DzeHat-z.css">
+  </head>
+  <body>
+    <header>
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true">
+        <circle cx="5" cy="6" r="2" />
+        <circle cx="14" cy="4" r="3" />
+        <circle cx="25" cy="5" r="4" />
+        <circle cx="5" cy="15" r="1.5" />
+        <circle cx="14" cy="15" r="2.5" />
+        <circle cx="24" cy="15" r="3.5" />
+        <circle cx="4" cy="24" r="1" />
+        <circle cx="13" cy="25" r="2" />
+        <circle cx="23" cy="25" r="3" />
+      </svg>
+      <strong>img2particles</strong>
+      <a href="https://github.com/orbitlog/img2particles">GitHub ↗</a>
+    </header>
+    <main>
+      <aside>
+        <label id="upload">
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" />
+          <img id="thumbnail" alt="" />
+          <span id="filename">示例图片</span>
+          <b
+            ><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5" /></svg>上传图片</b
+          >
+        </label>
+        <div role="alert" id="error"></div>
+        <section>
+          <h1>粒子参数</h1>
+          <button id="reset">
+            <svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6" /></svg>重置
+          </button>
+        </section>
+        <div id="controls"></div>
+        <label id="color"
+          >背景颜色 <span id="hex"></span><input type="color" value="#080a10" id="bg"
+        /></label>
+      </aside>
+      <article>
+        <div id="stage"></div>
+        <footer>
+          <span id="count"></span><button id="pause" aria-label="暂停"></button>
+          <button id="expand" aria-label="全屏">
+            <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg>
+          </button>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
