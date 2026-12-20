@@ -12,6 +12,7 @@
   },
   "homepage": "https://orbitlog.github.io",
   "dependencies": {
+    "@lspdesign/image2particles": "^1.1.0",
     "@react-three/drei": "^10.4.4",
     "@react-three/fiber": "^9.2.0",
     "gsap": "^3.13.0",

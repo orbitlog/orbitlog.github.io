@@ -35,7 +35,7 @@ export default function CameraController({ children }: { children: React.ReactNo
 
   const speed = 0.005;
   const moveSpeed = 0.5;
-  const defaultCameraPosition = useRef(new THREE.Vector3(0, 20, 80));
+  const defaultCameraPosition = useRef(new THREE.Vector3(0, 48, 70));
   const defaultLookAt = useRef(new THREE.Vector3(0, 0, 0));
   const activeTween = useRef<gsap.core.Tween | null>(null);
 
