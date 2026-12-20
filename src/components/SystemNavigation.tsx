@@ -47,14 +47,17 @@ export default function SystemNavigation({ isReturning }: { isReturning: boolean
 
       {!selectedPlanet && (
         <section className="system-intro" aria-labelledby="system-title">
-          <h1 id="system-title">把日常<br />写进星轨</h1>
+          <p className="system-eyebrow">A PERSONAL UNIVERSE</p>
+          <h1 id="system-title">把日常<br />写进星轨<span>Every orbit tells a story.</span></h1>
+          <p className="system-intro-note">记录代码、灵感与生活。</p>
+          <span className="system-intro-line" aria-hidden="true" />
         </section>
       )}
 
       <nav className="system-directory" aria-label="星球与模块目录">
-        <div className="system-directory-heading"><h2>探索目的地</h2></div>
+        <div className="system-directory-heading"><h2>探索目的地</h2><span>09 / DESTINATIONS</span></div>
         <div className="system-destinations">
-          {planets.map((planet) => (
+          {planets.map((planet, index) => (
             <button
               key={planet.id}
               ref={selectedPlanet?.id === planet.id ? selectedDestination : undefined}
@@ -65,13 +68,14 @@ export default function SystemNavigation({ isReturning }: { isReturning: boolean
               aria-label={`${planet.nameCN} · ${planet.module}`}
               aria-pressed={selectedPlanet?.id === planet.id}
             >
+              <span className="system-destination-number">{String(index).padStart(2, '0')}</span>
               <span className={`system-planet-thumb system-planet-thumb--${planet.id}`} style={{ backgroundImage: `url('/textures/planets/${planet.id}.webp')` }} aria-hidden="true" />
-              <strong>{planet.module}</strong>
+              <span className="system-destination-copy"><strong>{planet.module}</strong><span>{planet.nameCN}<i>/</i><span>{planet.name}</span></span></span>
               <span className="system-destination-arrow" aria-hidden="true">↗</span>
             </button>
           ))}
         </div>
-        {!ready && <p className="system-directory-note" role="status">正在载入星球…</p>}
+        <p className="system-directory-note">{isReturning ? '正在穿过云层，返回星球轨道' : !ready ? '正在载入星球…' : '选择目的地 · 聚焦后进入模块'}</p>
       </nav>
 
       <footer className="system-footer">
